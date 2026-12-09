@@ -1,0 +1,311 @@
+/* =========================================
+   CS511 - Assignment No. 1
+   University Course Registration Webpage
+   Demonstration of CSS selectors and cascade
+   ========================================= */
+
+/* Element selector: applies to all headings and paragraphs */
+h1, h2, h3 {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #183153;
+}
+
+p {
+    color: #5d6878;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* Universal selector: keeps element sizing predictable */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f4f7fb;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Navigation */
+.navbar {
+    min-height: 70px;
+    padding: 15px 8%;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px rgba(20, 45, 80, 0.07);
+}
+
+.logo {
+    color: #183153;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #2676d2;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #34445c;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s ease;
+}
+
+/* Pseudo-class selector: navigation link hover effect */
+.nav-links a:hover {
+    color: #2676d2;
+}
+
+/* ID selector: styles the welcome banner */
+#welcome-banner {
+    background: linear-gradient(120deg, #183153, #2676d2);
+    color: #ffffff;
+    text-align: center;
+    padding: 75px 20px 85px;
+}
+
+/* Element selector styles h1, but the ID selector above has higher specificity
+   for the banner container. This rule styles the heading itself. */
+#welcome-banner h1 {
+    color: #ffffff;
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+#welcome-banner p {
+    color: #e5efff;
+    max-width: 650px;
+    margin: 0 auto 20px;
+}
+
+#welcome-banner .banner-tagline {
+    color: #b9d8ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.primary-button, .submit-button {
+    display: inline-block;
+    border: none;
+    border-radius: 6px;
+    background-color: #f4b942;
+    color: #183153;
+    padding: 12px 22px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.primary-button:hover, .submit-button:hover {
+    background-color: #ffd477;
+    transform: translateY(-2px);
+}
+
+/* Main sections */
+.courses, .registration {
+    max-width: 1100px;
+    margin: 65px auto;
+    padding: 0 25px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+/* Pseudo-element selector: decorative line after each section heading */
+.section-heading h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 3px;
+    margin: 10px auto 0;
+    background-color: #2676d2;
+    border-radius: 5px;
+}
+
+/* Class selector: styles every course card */
+.course-card {
+    background-color: #ffffff;
+    border: 1px solid #e1e8f0;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 5px 18px rgba(25, 55, 90, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Contextual descendant selector: paragraphs inside course cards */
+.courses .course-card p {
+    margin-top: 10px;
+}
+
+/* Child selector: category labels directly inside a course card */
+.courses .course-card > .course-category {
+    display: inline-block;
+    color: #2676d2;
+    background-color: #eaf3ff;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* nth-child pseudo-class: highlights the second course card */
+.course-grid .course-card:nth-child(2) {
+    border: 2px solid #2676d2;
+    background-color: #f8fbff;
+}
+
+/* Adjacent sibling selector: paragraph immediately after a course heading */
+.course-card h3 + .course-description {
+    color: #53657c;
+    margin-top: 9px;
+}
+
+/* Attribute selector: links that open in a new tab */
+a[target="_blank"] {
+    color: #2676d2;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Class selector for course registration/detail links */
+.register-link {
+    display: inline-block;
+    margin-top: 18px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #2676d2;
+}
+
+/* Pseudo-class selector: hover effect on course links */
+.register-link:hover {
+    color: #e09b16;
+    border-color: #e09b16;
+}
+
+/* Attribute selectors: different form input types */
+input[type="text"], input[type="email"], select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-size: 14px;
+}
+
+/* Attribute selector combined with focus pseudo-class */
+input[type="text"]:focus, input[type="email"]:focus, select:focus {
+    outline: none;
+    border-color: #2676d2;
+    box-shadow: 0 0 0 3px rgba(38, 118, 210, 0.12);
+}
+
+.registration-form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border: 1px solid #e1e8f0;
+    border-radius: 10px;
+    box-shadow: 0 5px 18px rgba(25, 55, 90, 0.06);
+}
+
+.registration-form label {
+    color: #183153;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.submit-button {
+    width: 100%;
+    margin-top: 5px;
+    font-size: 15px;
+}
+
+.status {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.available {
+    color: #16834a;
+}
+
+.limited {
+    color: #c47a08;
+}
+
+/* CSS CASCADING / SPECIFICITY DEMONSTRATION
+   1. The element selector h1 sets a general heading color.
+   2. The class selector .highlight would be more specific than h1.
+   3. An ID selector is more specific than a class or element selector.
+   4. In this page, #welcome-banner h1 overrides the general h1 color
+      for the welcome heading because it has greater specificity.
+   5. The later .course-grid .course-card:nth-child(2) rule also wins
+      over the basic .course-card border because it is more specific.
+   These examples show that CSS specificity is considered before source order.
+*/
+
+/* Footer */
+footer {
+    background-color: #183153;
+    color: #ffffff;
+    text-align: center;
+    padding: 22px 15px;
+}
+
+footer p {
+    color: #dce8f7;
+    font-size: 13px;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 750px) {
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    #welcome-banner h1 {
+        font-size: 29px;
+    }
+
+    .courses, .registration {
+        margin: 45px auto;
+    }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Course Registration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Main navigation -->
+    <nav class="navbar">
+        <div class="logo">Uni<span>Register</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#registration">Register</a></li>
+        </ul>
+    </nav>
+
+    <!-- Welcome banner -->
+    <header id="welcome-banner">
+        <p class="banner-tagline">YOUR FUTURE STARTS HERE</p>
+        <h1>University Course Registration</h1>
+        <p>Explore your interests, discover new opportunities, and enroll in courses for the upcoming semester.</p>
+        <a class="primary-button" href="#courses">Explore Courses</a>
+    </header>
+
+    <main>
+        <!-- Available courses -->
+        <section class="courses" id="courses">
+            <div class="section-heading">
+                <h2>Available Courses</h2>
+                <p>Choose a course that matches your academic goals.</p>
+            </div>
+
+            <div class="course-grid">
+                <div class="course-card">
+                    <span class="course-category">COMPUTING</span>
+                    <h3>Web Design</h3>
+                    <p class="course-description">Learn the fundamentals of HTML, CSS, page layouts, and responsive web design.</p>
+                    <p class="course-info"><strong>Duration:</strong> 16 Weeks</p>
+                    <p class="course-info"><strong>Enrolment:</strong> <span class="status available">Open</span></p>
+                    <a href="https://www.w3.org/standards/webdesign/" target="_blank" rel="noopener noreferrer" class="register-link">Course Details ↗</a>
+                </div>
+
+                <div class="course-card">
+                    <span class="course-category">PROGRAMMING</span>
+                    <h3>Python Programming</h3>
+                    <p class="course-description">Build problem-solving skills and learn programming concepts using Python.</p>
+                    <p class="course-info"><strong>Duration:</strong> 12 Weeks</p>
+                    <p class="course-info"><strong>Enrolment:</strong> <span class="status limited">Limited Seats</span></p>
+                    <a href="https://www.python.org/about/gettingstarted/" target="_blank" rel="noopener noreferrer" class="register-link">Course Details ↗</a>
+                </div>
+
+                <div class="course-card">
+                    <span class="course-category">BUSINESS</span>
+                    <h3>Digital Marketing</h3>
+                    <p class="course-description">Understand online marketing, social media strategy, and digital campaigns.</p>
+                    <p class="course-info"><strong>Duration:</strong> 10 Weeks</p>
+                    <p class="course-info"><strong>Enrolment:</strong> <span class="status available">Open</span></p>
+                    <a href="https://skillshop.withgoogle.com/" target="_blank" rel="noopener noreferrer" class="register-link">Course Details ↗</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration form -->
+        <section class="registration" id="registration">
+            <div class="section-heading">
+                <h2>Register for a Course</h2>
+                <p>Enter your details to submit your course preference.</p>
+            </div>
+
+            <form class="registration-form" action="#" method="post">
+                <label for="student-name">Full Name</label>
+                <input type="text" id="student-name" name="student-name" placeholder="Enter your full name" required>
+
+                <label for="student-email">Email Address</label>
+                <input type="email" id="student-email" name="student-email" placeholder="Enter your email address" required>
+
+                <label for="course-choice">Select Course</label>
+                <select id="course-choice" name="course-choice" required>
+                    <option value="">Choose a course</option>
+                    <option value="web-design">Web Design</option>
+                    <option value="python">Python Programming</option>
+                    <option value="digital-marketing">Digital Marketing</option>
+                </select>
+
+                <button type="submit" class="submit-button">Submit Registration</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 UniRegister | University Course Registration Portal</p>
+    </footer>
+
+</body>
+</html>
